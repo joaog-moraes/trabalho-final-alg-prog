@@ -14,7 +14,7 @@ int main()
     Jogador jogador; // Definição de jogador
     Textura textura;
     Jogo jogo;       // Definicao do jogo
-
+    
     printf("Mapa modelo: \n");
     char mapa[LINHAS][COLUNAS];
     criar_mapa(mapa);
@@ -30,8 +30,10 @@ int main()
     jogo.turno = 0;
     jogador.energia = ENERGIA_INICIAL;
     jogador.cristais = 0;
-
-    InitWindow(screenWidht, screenHeight, "Expedicao na ilha dos algoritmos!");
+    jogador.angulo = 180;
+    
+    InitWindow(screenWidht, screenHeight, "Expedicao na ilha dos patos");
+    
     SetTargetFPS(60);
     
     textura.texturaJogador = LoadTexture("assets/sprites/pato-jogador.png");
