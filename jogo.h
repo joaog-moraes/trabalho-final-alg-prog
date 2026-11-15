@@ -6,13 +6,12 @@
 //Def. mapa:
 #define LINHAS 8
 #define COLUNAS 16
-#define CRISTAIS 5
-#define ENERGIA 35
-#define TILE 50 // define o que é um tile
+#define CRISTAIS_INICIAL 5 // mudei nomes porque fiz alteracoes nos eventos
+#define ENERGIA_INICIAL 35 // mudei nomes porque fiz alteracoes nos eventos
+#define TILE 50 
 #define TAM_MSG 80
 //def. eventos
-#define MAX_ENERGIA 35
-#define MAX_CRISTAIS 5
+#define CRISTAIS_MIN 3 
 #define ROLANDO 0
 #define VITORIA 1
 #define DERROTA 2
@@ -43,11 +42,10 @@ typedef struct
     Vector2 posicao;
     int energia;
     int cristais;
-    int cristaisMin;
     float angulo; //angulo da rotacao
 } Jogador;
 
-typedef struct // coloquei a struct jogo aqui, pois esta dando problemas de ciclo na biblioteca. Mudar depois
+typedef struct 
 {
     int turno;
     int linhas, colunas;
@@ -71,7 +69,12 @@ void usarColetavel(Jogador *jogador, char mapa[][COLUNAS]);
 void coletarCristais(Jogador *jogador);
 void coletarArmadilha(Jogador *jogador);
 void coletarEvento();
+int verificarFim(Jogador *jogador, char mapa[][COLUNAS]);
+bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]);
+void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
+
 //game 
 void desenharHUD(Jogador *jogador, Jogo *jogo);
+void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado);
 
 #endif

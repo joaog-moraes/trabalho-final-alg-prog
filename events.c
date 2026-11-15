@@ -4,7 +4,7 @@
 
 void coletarEnergia(Jogador *jogador)
 {
-    jogador->energia += 2;
+    jogador->energia *= 2;
 }
 
 void coletarCristais(Jogador *jogador)
@@ -14,11 +14,13 @@ void coletarCristais(Jogador *jogador)
 
 void coletarArmadilha(Jogador *jogador)
 {
-    jogador->energia--;
+    jogador->energia /=2;
 }
 
-void coletarEvento()
+void coletarEvento(Jogador *jogador)
 {
+    Vector2 posicao_inicial = {100,100};
+    jogador->posicao = posicao_inicial;
 }
 
 void usarColetavel(Jogador *jogador, char mapa[][COLUNAS])
@@ -48,8 +50,46 @@ void usarColetavel(Jogador *jogador, char mapa[][COLUNAS])
         mapa[linha_destino][coluna_destino] = '.';
         break;
     case 'E':
-        coletarEvento();    
+        coletarEvento(jogador);    
     mapa[linha_destino][coluna_destino] = '.';
         break;
     }
+}
+
+bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS])
+{
+    int linha = (int)jogador->posicao.y / TILE;
+    int coluna = (int)jogador->posicao.x / TILE;
+
+    return consulta_tile(mapa, linha, coluna) == 'S';
+}
+
+int verificarFim(Jogador *jogador, char mapa[][COLUNAS])
+{
+    
+    if (encontraSaida(jogador, mapa))
+    {
+        if (jogador->cristais >= CRISTAIS_MIN && jogador->energia >= 0)
+        {
+            return VITORIA;
+        }
+        return DERROTA;
+    }
+
+    if (jogador->energia <= 0)
+    {
+        return DERROTA;
+    }
+
+    return ROLANDO;
+}
+
+void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS])
+{
+    criar_mapa(mapa);              // recoloca cristais, 'P', 'S' etc.
+    jogo->turno = 0;
+    jogador->energia = ENERGIA_INICIAL;
+    jogador->cristais = 0;
+    jogador->angulo = 180;
+    determinarPosicao(jogador, mapa); // põe o jogador de volta no 'P'
 }

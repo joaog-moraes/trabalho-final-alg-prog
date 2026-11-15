@@ -9,7 +9,7 @@ int main()
 {
     // Define as constantes de largura e altura da tela
     const int screenWidht = 800;
-    const int screenHeight = 600;
+    const int screenHeight =650;
 
     Jogador jogador; // Definição de jogador
     Textura textura;
@@ -28,9 +28,8 @@ int main()
     }
  
     jogo.turno = 0;
-    jogador.energia = MAX_ENERGIA;
+    jogador.energia = ENERGIA_INICIAL;
     jogador.cristais = 0;
-    jogador.angulo = 180;
 
     InitWindow(screenWidht, screenHeight, "Expedicao na ilha dos algoritmos!");
     SetTargetFPS(60);
@@ -44,21 +43,45 @@ int main()
     textura.texturaEnergia = LoadTexture("assets/sprites/peixe-energia.png");
     textura.texturaSaida = LoadTexture("assets/sprites/boia-saida.png");
 
-    while (!WindowShouldClose())
+
+    int estado = ROLANDO;
+    while (!WindowShouldClose() && estado != DESISTIR)
+{
+    if(IsKeyPressed(KEY_Q)){
+
+        estado = DESISTIR;
+    }
+    if (estado == ROLANDO)
     {
         determinarPosicao(&jogador, mapa);
         usarColetavel(&jogador, mapa);
         atualizarPosicao(&jogador, &jogo, mapa);
-        BeginDrawing();
-        ClearBackground(WHITE);
 
-        // Desenha o mapa na janela
-        desenha_mapa(mapa, &textura);
-        desenharHUD(&jogador, &jogo);
-        desenharJogador(&jogador, &textura);
-
-        EndDrawing();
+        estado = verificarFim(&jogador, mapa);
     }
+    else
+    {
+        if (IsKeyPressed(KEY_ENTER))
+        {
+            reiniciarJogo(&jogador, &jogo, mapa);
+            estado = ROLANDO;
+        }
+    }
+
+    BeginDrawing();
+    ClearBackground(WHITE);
+
+    desenha_mapa(mapa, &textura);
+    desenharHUD(&jogador, &jogo);
+    desenharJogador(&jogador, &textura);
+
+    if (estado != ROLANDO)
+    {
+        desenharTelaFinal(&jogador, &jogo, estado); // por último, para ficar por cima
+    }
+
+    EndDrawing();
+}
    
     UnloadTexture(textura.texturaJogador);
     UnloadTexture(textura.texturaChao);
