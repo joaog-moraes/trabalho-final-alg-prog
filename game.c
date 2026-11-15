@@ -25,7 +25,7 @@ void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado)
 
     if (estado == VITORIA)
     {
-        motivo = "Voce escapou da ilha com os cristais!";
+        motivo = "Voce escapou da ilha com os ovos!";
     }
     else if (jogador->energia <= 0)
     {
@@ -33,7 +33,7 @@ void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado)
     }
     else
     {
-        motivo = TextFormat("Voce precisava de pelo menos %d cristais.", CRISTAIS_MIN);
+        motivo = TextFormat("Voce precisava de pelo menos %d ovos.", CRISTAIS_MIN);
     }
 
     // escurece o jogo atrás do painel
@@ -50,7 +50,7 @@ void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado)
     // motivo e resumo
     DrawText(motivo, largura / 2 - MeasureText(motivo, 24) / 2, (int)painel.y + 150, 24, DARKGRAY);
 
-    const char *resumo = TextFormat("Cristais: %d/%d   Energia: %d   Turnos: %d",
+    const char *resumo = TextFormat("Ovos: %d/%d   Energia: %d   Turnos: %d",
                                     jogador->cristais, CRISTAIS_INICIAL, jogador->energia, jogo->turno);
     DrawText(resumo, largura / 2 - MeasureText(resumo, 22) / 2, (int)painel.y + 195, 22, GRAY);
 
