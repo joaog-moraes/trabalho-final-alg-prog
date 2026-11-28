@@ -40,6 +40,7 @@ void determinarPosicao(Jogador *jogador, char mapa[][COLUNAS]) // determina a po
     }
 }
 
+
 void atualizarPosicao(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]) // verifica se a posicao do jogador é valida, se sim, move o jogador
 {
     int linha_destino, coluna_destino;
@@ -53,6 +54,7 @@ void atualizarPosicao(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]) // ver
     {
     case '\0':
     case '#':
+        definirAviso(1.5f); // bateu no obstaculo: mostra o aviso por 1,5 segundo
         break;
     default:
         jogador->posicao = destino;
@@ -63,7 +65,7 @@ void atualizarPosicao(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]) // ver
             {
                 jogador->energia--;
             }
-            else // se for negativa, a energia do player = 0
+            else 
             {
                 jogador->energia = 0;
             }
@@ -101,4 +103,3 @@ bool testarMovimento() // verifica se alguma tecla de movimento esta pressionada
     else
         return false;
 }
-

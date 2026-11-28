@@ -1,24 +1,26 @@
+
 #ifndef JOGO_H 
 #define JOGO_H 
-
+ 
 #include <stdbool.h>
 #include "raylib.h"
 //Def. mapa:
 #define LINHAS 8
 #define COLUNAS 16
-#define CRISTAIS_INICIAL 5 // mudei nomes porque fiz alteracoes nos eventos
-#define ENERGIA_INICIAL 35 // mudei nomes porque fiz alteracoes nos eventos
+#define CRISTAIS_INICIAL 5 
+#define ENERGIA_INICIAL 35 
 #define TILE 50 
 #define TAM_MSG 80
+#define ARQUIVO_MAPA "mapa.txt"
 //def. eventos
 #define CRISTAIS_MIN 3 
 #define ROLANDO 0
 #define VITORIA 1
 #define DERROTA 2
 #define DESISTIR 3
-
+ 
 //map 
-
+ 
 typedef struct{
     Texture2D texturaChao;
     Texture2D texturaEvento;
@@ -30,13 +32,14 @@ typedef struct{
     Texture2D texturaJogador;
     Texture2D texturaEnergia;
 }Textura;
-
-void criar_mapa(char mapa[][COLUNAS]);
+ 
+int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo); // le o mapa de um .txt (1 = ok, 0 = erro)
+int carregar_mapa(char mapa[][COLUNAS]); 
 char consulta_tile(char mapa[][COLUNAS], int linha, int coluna);
 void desenha_mapa(char mapa[][COLUNAS], Textura *textura);
-
+ 
 //player 
-
+ 
 typedef struct
 {
     Vector2 posicao;
@@ -44,22 +47,22 @@ typedef struct
     int cristais;
     float angulo; //angulo da rotacao
 } Jogador;
-
+ 
 typedef struct 
 {
     int turno;
     int linhas, colunas;
     char mensagem[TAM_MSG];
 } Jogo;
-
+ 
 void atualizarPosicao(Jogador *jogador, Jogo* jogo, char mapa[][COLUNAS]);
 Vector2 calcularDestino(Jogador *jogador); 
 bool testarMovimento();
 void desenharJogador(Jogador *jogador, Textura *textura);
 void determinarPosicao(Jogador *jogador, char mapa[][COLUNAS]);
-
+ 
 //eventos 
-
+ 
 void desenharJogo(); //
 void coletarCristal(); // 
 void eventoAleatorio(); // 
@@ -72,9 +75,11 @@ void coletarEvento();
 int verificarFim(Jogador *jogador, char mapa[][COLUNAS]);
 bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]);
 void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
-
+ 
 //game 
 void desenharHUD(Jogador *jogador, Jogo *jogo);
 void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado);
-
+void definirAviso(float segundos); // liga o aviso de obstaculo (0 desliga)
+void avisoBateObstaculo(void);     // desenha o aviso enquanto o tempo nao acabar
+ 
 #endif

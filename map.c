@@ -2,37 +2,72 @@
 #include "jogo.h"
 #include "raylib.h"
 
-void leitura_arq(void)
-{
-}
 
-void criar_mapa(char mapa[][COLUNAS])
+int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
 {
+    FILE *arq;
+    char texto[64]; // guarda uma linha do arquivo por vez
+    int linhas_arq, colunas_arq;
     int i, j;
 
+    arq = fopen(nome_arquivo, "r");
+    if (arq == NULL)
+    {
+        printf("Nao foi possivel abrir o arquivo %s.\n", nome_arquivo);
+        return 0;
+    }
+
+    // le as dimensoes do mapa (1a linha do arquivo)
+    if (fscanf(arq, "%d %d", &linhas_arq, &colunas_arq) != 2)
+    {
+        printf("Arquivo %s: primeira linha invalida (esperado: linhas colunas).\n", nome_arquivo);
+        fclose(arq);
+        return 0;
+    }
+
+    if (linhas_arq != LINHAS || colunas_arq != COLUNAS)
+    {
+        printf("Arquivo %s: tamanho %dx%d, mas o jogo espera %dx%d.\n",
+               nome_arquivo, linhas_arq, colunas_arq, LINHAS, COLUNAS);
+        fclose(arq);
+        return 0;
+    }
+
+    // descarta o resto da primeira linha (o '\n' que sobrou depois do fscanf)
+    fgets(texto, sizeof(texto), arq);
+
+    // le o mapa: uma linha do arquivo para cada linha da matriz
     for (i = 0; i < LINHAS; i++)
     {
+        if (fgets(texto, sizeof(texto), arq) == NULL)
+        {
+            printf("Arquivo %s: faltam linhas do mapa (li %d de %d).\n", nome_arquivo, i, LINHAS);
+            fclose(arq);
+            return 0;
+        }
+
         for (j = 0; j < COLUNAS; j++)
         {
-            mapa[i][j] = '.';
-
-            if (i == 0 || i == LINHAS - 1 || j == 0 || j == COLUNAS - 1 || (j == 5 && i != 4))
+            // se a linha acabar antes do esperado, o arquivo esta errado
+            if (texto[j] == '\0' || texto[j] == '\n' || texto[j] == '\r')
             {
-                mapa[i][j] = '#';
-            };
-        };
-    };
-    mapa[1][1] = 'P'; // POSICAO INICIAL JOGADOR
-    mapa[4][5] = 'C'; // CRISTAIS
-    mapa[1][9] = 'C';
-    mapa[3][11] = 'C';
-    mapa[5][1] = 'C';
-    mapa[5][11] = 'C';
-    mapa[6][10] = 'S';
-    mapa[2][2] = 'A';
-    mapa[3][3] = 'R'; // RECUPERACAO (+ENERGIA)
-    mapa[3][6] = 'A'; // ARMADILHA (-ENERGIA)
-    mapa[4][8] = 'E';
+                printf("Arquivo %s: a linha %d do mapa tem menos de %d caracteres.\n",
+                       nome_arquivo, i + 1, COLUNAS);
+                fclose(arq);
+                return 0;
+            }
+            mapa[i][j] = texto[j];
+        }
+    }
+
+    fclose(arq);
+    return 1;
+}
+
+// Carrega o mapa do arquivo; se nao der certo, usa o mapa manual (criar_mapa)
+int carregar_mapa(char mapa[][COLUNAS])
+{
+    return leitura_arq(mapa, ARQUIVO_MAPA);
 }
 
 // consulta posicao
@@ -106,18 +141,11 @@ void desenha_mapa(char mapa[][COLUNAS], Textura *textura)
                 DrawTexturePro(textura->texturaSaida, (Rectangle){0, 0, textura->texturaSaida.width, textura->texturaSaida.height}, (Rectangle){x, y, TILE, TILE}, (Vector2){0.0f, 0.0f}, 0.0f, WHITE);
                 break;
 
-            //case 'P':
-                // Representação visual do jogador
-                //DrawRectangle(x, y, tamanho, tamanho, LIGHTGRAY);
-               //DrawCircle(x + tamanho / 2, y + tamanho / 2, 0.3 * tamanho , ORANGE);
-                //break;
-
             default:
                 DrawTexturePro(textura->texturaChao, (Rectangle){0, 0, textura->texturaChao.width, textura->texturaChao.height}, (Rectangle){x, y, TILE, TILE}, (Vector2){0.0f, 0.0f}, 0.0f, WHITE);
                 break;
             }
-            //Contorno dos tiles para visualizar a divisão da matriz
-            //DrawRectangleLines(x, y, tamanho, tamanho, BLACK);
+         
         }
     }
 }
