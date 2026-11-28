@@ -32,22 +32,21 @@
 | * events.h / events.c       |   o Player    |   - Máquina de estados      |
 |   - Colisão: itens/inimigos |               |   - Menu, HUD e placar      |
 |   - Pontuação e vidas       |               |                             |
-|   - Vitória / Derrota       |               | * audio.h / audio.c         |
-|                             |               |   - Música em loop/efeitos  |
+|   - Vitória / Derrota       |               |                             |
+|                             |               |                             |
 +-----------------------------+               +-----------------------------+
                |                                             |
                +----------------------+----------------------+
                                       v
                      +---------------------------------+
                      |             assets/             |
-                     | audio/  fonts/  maps/  sprites/ |
+                     |    fonts/  maps/  sprites/      |
                      +---------------------------------+
 =============================================================================
                         ESTRUTURA DE PASTAS E MÓDULOS
 =============================================================================
 jogo-raylib/
 ├── assets/
-│   ├── audio/          <-- Músicas e efeitos (.wav/.ogg)            [B]
 │   ├── fonts/          <-- Fontes do jogo (.ttf)                    [A + B]
 │   ├── maps/           <-- Mapas em texto (.txt)                    [B]
 │   └── sprites/        <-- Imagens e animações (.png)               [A]
@@ -78,6 +77,3 @@ jogo-raylib/
     ├── game.c
     │    - Máquina de estados (Menu/Game/Pause/GameOver)
     │    - HUD e placar de pontos
-    └── audio.h / audio.c
-         - Música de fundo em loop
-         - Efeitos sonoros (pulo, coleta, dano)
