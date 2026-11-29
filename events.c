@@ -86,7 +86,8 @@ int verificarFim(Jogador *jogador, char mapa[][COLUNAS])
 
 void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS])
 {
-    criar_mapa(mapa);              // recoloca cristais, 'P', 'S' etc.
+    carregar_mapa(mapa);           // recarrega o mapa (do arquivo ou, se falhar, do criar_mapa)
+    definirAviso(0.0f);            // apaga qualquer aviso de obstaculo que ainda estivesse na tela
     jogo->turno = 0;
     jogador->energia = ENERGIA_INICIAL;
     jogador->cristais = 0;

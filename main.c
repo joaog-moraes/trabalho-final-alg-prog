@@ -17,7 +17,11 @@ int main()
     
     printf("Mapa modelo: \n");
     char mapa[LINHAS][COLUNAS];
-    criar_mapa(mapa);
+    if (!carregar_mapa(mapa))
+{
+    printf("Erro: nao foi possivel carregar o mapa. Encerrando.\n");
+    return 1;
+}
     for (int i = 0; i < LINHAS; i++)
     {
         for (int j = 0; j < COLUNAS; j++)
@@ -81,7 +85,10 @@ int main()
     {
         desenharTelaFinal(&jogador, &jogo, estado); // por último, para ficar por cima
     }
-
+    else
+    {
+        avisoBateObstaculo(); // aviso de obstaculo, só durante o jogo
+    }
     EndDrawing();
 }
    
