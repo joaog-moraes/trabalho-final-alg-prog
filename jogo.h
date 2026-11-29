@@ -11,7 +11,7 @@
 #define ENERGIA_INICIAL 35 
 #define TILE 50 
 #define TAM_MSG 80
-#define ARQUIVO_MAPA "mapa.txt"
+#define ARQUIVO_MAPA "assets/maps/mapa.txt"
 //def. eventos
 #define CRISTAIS_MIN 3 
 #define ROLANDO 0
