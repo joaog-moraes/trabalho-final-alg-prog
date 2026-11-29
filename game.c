@@ -5,7 +5,7 @@ void desenharHUD(Jogador *jogador, Jogo *jogo)
 {
     
     DrawText(TextFormat("Energia: %d", jogador->energia), TILE / 4.0, 8.5 * TILE, TILE / 1.25, GREEN);
-    DrawText(TextFormat("Ovos: %d/%d", jogador->cristais, CRISTAIS_INICIAL), TILE / 4.0, 9.5 * TILE, TILE/1.25, YELLOW);
+    DrawText(TextFormat("Ovos: %d/%d", jogador->cristais, CRISTAIS_INICIAL), TILE / 4.0, 9.5 * TILE, TILE/1.25, ORANGE);
     DrawText(TextFormat("Turno: %d", jogo->turno), TILE / 4.0,  10.5 * TILE, TILE/1.25, BLACK);
     DrawText(TextFormat("Desistir: pressione Q"), TILE / 4.0,  11.5 * TILE, TILE/1.25, RED);
 }
