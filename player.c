@@ -54,7 +54,7 @@ void atualizarPosicao(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]) // ver
     {
     case '\0':
     case '#':
-        definirAviso(1.5f); // bateu no obstaculo: mostra o aviso por 1,5 segundo
+        definirAviso(0.5f); // bateu no obstaculo: mostra o aviso por 0,5 segundo
         break;
     default:
         jogador->posicao = destino;

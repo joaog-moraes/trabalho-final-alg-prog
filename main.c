@@ -12,7 +12,7 @@ int main()
     const int screenHeight =650;
 
     Jogador jogador; // Definição de jogador
-    Textura textura;
+    Textura textura; // Definição textura
     Jogo jogo;       // Definicao do jogo
     
     printf("Mapa modelo: \n");
@@ -25,11 +25,8 @@ int main()
     for (int i = 0; i < LINHAS; i++)
     {
         for (int j = 0; j < COLUNAS; j++)
-        {
-            printf("%c", mapa[i][j]);
         }
-        printf("\n");
-    }
+        printf("\n"); 
  
     jogo.turno = 0;
     jogador.energia = ENERGIA_INICIAL;
@@ -62,12 +59,15 @@ int main()
         determinarPosicao(&jogador, mapa);
         usarColetavel(&jogador, mapa);
         atualizarPosicao(&jogador, &jogo, mapa);
+        
+
 
         estado = verificarFim(&jogador, mapa);
+     
     }
     else
     {
-        if (IsKeyPressed(KEY_ENTER))
+        if (IsKeyPressed(KEY_R))
         {
             reiniciarJogo(&jogador, &jogo, mapa);
             estado = ROLANDO;
@@ -87,7 +87,10 @@ int main()
     }
     else
     {
+        saidaSemCristais(&jogador, mapa);
         avisoBateObstaculo(); // aviso de obstaculo, só durante o jogo
+        
+
     }
     EndDrawing();
 }

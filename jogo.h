@@ -75,6 +75,11 @@ void coletarEvento();
 int verificarFim(Jogador *jogador, char mapa[][COLUNAS]);
 bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]);
 void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
+void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]);
+void mensagemDobraEnergia ();
+void mensagemReduzEnergia();
+void definirTempoMensagemReduz(float segundos);
+void definirTempoMensagemDobra(float segundos);
  
 //game 
 void desenharHUD(Jogador *jogador, Jogo *jogo);

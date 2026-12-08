@@ -39,7 +39,7 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
     // le o mapa: uma linha do arquivo para cada linha da matriz
     for (i = 0; i < LINHAS; i++)
     {
-        if (fgets(texto, sizeof(texto), arq) == NULL)
+        if (fgets(texto, sizeof(texto), arq) == NULL) //le a linha e indica erro se houver
         {
             printf("Arquivo %s: faltam linhas do mapa (li %d de %d).\n", nome_arquivo, i, LINHAS);
             fclose(arq);
@@ -56,7 +56,7 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
                 fclose(arq);
                 return 0;
             }
-            mapa[i][j] = texto[j];
+            mapa[i][j] = texto[j]; //passa pra matriz o mapa linha por linha
         }
     }
 
@@ -64,7 +64,6 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
     return 1;
 }
 
-// Carrega o mapa do arquivo; se nao der certo, usa o mapa manual (criar_mapa)
 int carregar_mapa(char mapa[][COLUNAS])
 {
     return leitura_arq(mapa, ARQUIVO_MAPA);
@@ -75,7 +74,7 @@ int carregar_mapa(char mapa[][COLUNAS])
 char consulta_tile(char mapa[][COLUNAS], int linha, int coluna)
 {
 
-    // Verifica se a posição está dentro dos limites do mapa
+    //Verifica se a posição está dentro dos limites do mapa
     if (linha < 0 || linha >= LINHAS ||
         coluna < 0 || coluna >= COLUNAS)
     {
@@ -102,6 +101,9 @@ void desenha_mapa(char mapa[][COLUNAS], Textura *textura)
             int y = i * tamanho;
 
             // Define o desenho de cada tile
+
+            // DrawTexturePro(textura, origem, destino, origemRotacao, rotacao, cor) 
+            
             switch (mapa[i][j])
             {
 

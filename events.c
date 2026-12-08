@@ -35,14 +35,17 @@ void usarColetavel(Jogador *jogador, char mapa[][COLUNAS])
     switch (retorno_tile)
     {
     case 'R':
+        mensagemDobraEnergia();
         coletarEnergia(jogador);
         mapa[linha_destino][coluna_destino] = '.';
+
         break;
     case 'C':
         coletarCristais(jogador);
         mapa[linha_destino][coluna_destino] = '.';
         break;
     case 'A':
+        mensagemReduzEnergia();
         coletarArmadilha(jogador);
         mapa[linha_destino][coluna_destino] = '.';
         break;
@@ -64,6 +67,92 @@ bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS])
     return consulta_tile(mapa, linha, coluna) == 'S';
 }
 
+static float TempoMensagemDobra = 0.0f; // quanto tempo falta para o aviso sumir 
+static float TempoMensagemReduz = 0.0f;
+ 
+void definirTempoMensagemDobra(float segundos) {
+    tempoMensagemDobra = segundos;
+}
+void definirTempoMensagemReduz(float segundos) {
+    tempoMensagemReduz = segundos;
+}
+
+void mensagemDobraEnergia (void) {
+    definirTempoMensagemDobra(0.5f);
+    if (tempoMensagemDobra <= 0.0f)
+        return;
+ 
+    tempoMensagemDobra -= GetFrameTime(); //funciona um cronometro de parada
+
+        int largura = GetScreenWidth();
+        int altura = GetScreenHeight();
+ 
+        Color corTema = DARKBLUE;
+    
+        const char *titulo;
+        const char *motivo;
+
+        titulo = TextFormat("Se deu bem!");
+        motivo = TextFormat("Energia dobrada!");
+
+        // escurece o jogo atrás do painel
+        //DrawRectangle(posX, posY, width, height, color)
+        DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));
+ 
+       // painel claro com cantos arredondados
+       Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.70f};
+       DrawRectangleRounded(painel, 0.08f, 12, RAYWHITE);
+       // DrawRectangleRounded((Rectangle){ posX, posY, width, height }, arredondamento, segments, color)
+ 
+       // título e linha colorida embaixo
+       // DrawText(texto, posX, posY, tamanhoFonte, cor)
+       DrawText(titulo, largura / 2 - MeasureText(titulo, 60) / 2, (int)painel.y + 40, 60, corTema);
+       DrawRectangle((int)painel.x + 60, (int)painel.y + 120, (int)painel.width - 120, 4, corTema);
+ 
+       // motivo e resumo
+       DrawText(motivo, largura / 2 - MeasureText(motivo, 24) / 2, (int)painel.y + 150, 24, DARKGRAY);
+       }
+
+
+void mensagemReduzEnergia(void) {
+    definirTempoMensagemReduz(0.5f);
+    if (TempoMensagemReduz <= 0.0f)
+        return;
+ 
+    TempoMensagemReduz -= GetFrameTime(); //funciona um cronometro de parada
+
+    int largura = GetScreenWidth();
+    int altura = GetScreenHeight();
+ 
+    Color corTema = DARKBLUE;
+    
+    const char *titulo;
+    const char *motivo;
+    
+        titulo = TextFormat("Se deu mal!");
+        motivo = TextFormat("Energia caiu pela metade! Evite as barbatanas");
+
+            // escurece o jogo atrás do painel
+    //DrawRectangle(posX, posY, width, height, color)
+    DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));
+ 
+    // painel claro com cantos arredondados
+    Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.70f};
+    DrawRectangleRounded(painel, 0.08f, 12, RAYWHITE);
+    // DrawRectangleRounded((Rectangle){ posX, posY, width, height }, arredondamento, segments, color)
+ 
+    // título e linha colorida embaixo
+    // DrawText(texto, posX, posY, tamanhoFonte, cor)
+    DrawText(titulo, largura / 2 - MeasureText(titulo, 60) / 2, (int)painel.y + 40, 60, corTema);
+    DrawRectangle((int)painel.x + 60, (int)painel.y + 120, (int)painel.width - 120, 4, corTema);
+ 
+    // motivo e resumo
+    DrawText(motivo, largura / 2 - MeasureText(motivo, 24) / 2, (int)painel.y + 150, 24, DARKGRAY);
+    
+}
+
+
+
 int verificarFim(Jogador *jogador, char mapa[][COLUNAS])
 {
     
@@ -73,7 +162,13 @@ int verificarFim(Jogador *jogador, char mapa[][COLUNAS])
         {
             return VITORIA;
         }
-        return DERROTA;
+        else if(jogador->cristais <= CRISTAIS_MIN && jogador->energia >= 0) {
+        return ROLANDO;
+        }
+        else {
+            return DERROTA;
+        }
+
     }
 
     if (jogador->energia <= 0)
@@ -82,6 +177,36 @@ int verificarFim(Jogador *jogador, char mapa[][COLUNAS])
     }
 
     return ROLANDO;
+}
+
+void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]) {
+    int largura = GetScreenWidth();
+    int altura = GetScreenHeight();
+ 
+    Color corTema = DARKBLUE;
+    
+    const char *titulo = TextFormat("Continue jogando!");
+    const char *motivo = TextFormat("Voce precisa de pelo menos %d ovos.", CRISTAIS_MIN);
+
+    if(encontraSaida(jogador, mapa) && jogador->cristais <= CRISTAIS_MIN && jogador->energia >= 0) {
+
+     // escurece o jogo atrás do painel
+    //DrawRectangle(posX, posY, width, height, color)
+    DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));
+ 
+    // painel claro com cantos arredondados
+    Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.70f};
+    DrawRectangleRounded(painel, 0.08f, 12, RAYWHITE);
+    // DrawRectangleRounded((Rectangle){ posX, posY, width, height }, arredondamento, segments, color)
+ 
+    // título e linha colorida embaixo
+    // DrawText(texto, posX, posY, tamanhoFonte, cor)
+    DrawText(titulo, largura / 2 - MeasureText(titulo, 60) / 2, (int)painel.y + 40, 60, corTema);
+    DrawRectangle((int)painel.x + 60, (int)painel.y + 120, (int)painel.width - 120, 4, corTema);
+ 
+    // motivo e resumo
+    DrawText(motivo, largura / 2 - MeasureText(motivo, 24) / 2, (int)painel.y + 150, 24, DARKGRAY);
+    }
 }
 
 void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS])

@@ -3,7 +3,7 @@
  
 void desenharHUD(Jogador *jogador, Jogo *jogo)
 {
-    
+    //DrawText(texto, posX, posY, tamanhoFonte, cor);
     DrawText(TextFormat("Energia: %d", jogador->energia), TILE / 4.0, 8.5 * TILE, TILE / 1.25, GREEN);
     DrawText(TextFormat("Ovos: %d/%d", jogador->cristais, CRISTAIS_INICIAL), TILE / 4.0, 9.5 * TILE, TILE/1.25, ORANGE);
     DrawText(TextFormat("Turno: %d", jogo->turno), TILE / 4.0,  10.5 * TILE, TILE/1.25, BLACK);
@@ -24,7 +24,7 @@ void avisoBateObstaculo(void)
     if (tempoAviso <= 0.0f)
         return;
  
-    tempoAviso -= GetFrameTime();
+    tempoAviso -= GetFrameTime(); //funciona um cronometro de parada
  
     int largura = GetScreenWidth();
     int altura = GetScreenHeight();
@@ -66,19 +66,19 @@ void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado)
     {
         motivo = "Sua energia acabou.";
     }
-    else
-    {
-        motivo = TextFormat("Voce precisava de pelo menos %d ovos.", CRISTAIS_MIN);
-    }
+
  
     // escurece o jogo atrás do painel
+    //DrawRectangle(posX, posY, width, height, color)
     DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));
  
     // painel claro com cantos arredondados
     Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.70f};
     DrawRectangleRounded(painel, 0.08f, 12, RAYWHITE);
+    // DrawRectangleRounded((Rectangle){ posX, posY, width, height }, arredondamento, segments, color)
  
     // título e linha colorida embaixo
+    // DrawText(texto, posX, posY, tamanhoFonte, cor)
     DrawText(titulo, largura / 2 - MeasureText(titulo, 60) / 2, (int)painel.y + 40, 60, corTema);
     DrawRectangle((int)painel.x + 60, (int)painel.y + 120, (int)painel.width - 120, 4, corTema);
  
