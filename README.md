@@ -16,11 +16,11 @@ gcc -std=c11 -Wall -Wextra -o jogo *.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX
 
 ### Teclas de comando:
 W ou seta para cima: move para cima \
-A ou seta para direita: move para esquerda \ 
-S ou seta para baixo: move para baixo \ 
+A ou seta para direita: move para esquerda \
+S ou seta para baixo: move para baixo \
 D ou seta direita: move para direita \
-Q: desiste \ 
-R: jogar novamente \ 
+Q: desiste \
+R: jogar novamente \
 G: encerrar jogo 
 
 ### Efeito de cada evento: 
@@ -30,18 +30,16 @@ Bola (evento da dupla, caractere 'E'): faz o jogador retornar à posição inici
 
 ### Divisão de Responsabilidades: 
 A divisão de responsabildidades inicialmente foi dividida da seguinte maneira: \
-
 Ambos: jogo.h e main.c \
 Bryan: mapa.c e jogo.c \
-João Guilherme: jogador.c e eventos.c \
+João Guilherme: jogador.c e eventos.c
 
 Posteriormente, durante o trabalho, a divisão não foi tão respeitada, pois foi do entendendimento do grupo que ambos deveriam fazer algumas modificações e adições em todos os arquivos.\
-
 Bryan fez as funções de leitura de arquivos, as funções do mapa, a exibição de mensagens e os estados do jogo.\
 João fez as funções de interação com eventos, a funções do jogador a inclusão das texturas e a adição da música e dos efeitos sonoros.  
 
 ### Caminho para vitória:
-Partindo da posição inicial: 
+Partindo da posição inicial: \
 direita -> direita -> baixo -> baixo -> esquerda -> esquerda -> baixo -> baixo -> baixo \
 -> direita -> direita -> direita -> direita -> direita -> direita -> cima -> cima -> cima \
 -> cima -> cima -> direita -> direita -> direita -> direita -> direita -> direita \
