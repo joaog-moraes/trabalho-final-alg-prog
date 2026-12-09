@@ -25,9 +25,12 @@ int main()
     for (int i = 0; i < LINHAS; i++)
     {
         for (int j = 0; j < COLUNAS; j++)
+        {
+            printf("%c", mapa[i][j]);
         }
-        printf("\n"); 
- 
+        printf("\n");
+    }
+
     jogo.turno = 0;
     jogador.energia = ENERGIA_INICIAL;
     jogador.cristais = 0;
@@ -48,11 +51,15 @@ int main()
 
 
     int estado = ROLANDO;
-    while (!WindowShouldClose() && estado != DESISTIR)
+    while (!WindowShouldClose() && estado != ENCERRAR)
 {
     if(IsKeyPressed(KEY_Q)){
 
         estado = DESISTIR;
+    }
+    if(IsKeyPressed(KEY_G)){
+
+        estado = ENCERRAR;
     }
     if (estado == ROLANDO)
     {
@@ -89,6 +96,8 @@ int main()
     {
         saidaSemCristais(&jogador, mapa);
         avisoBateObstaculo(); // aviso de obstaculo, só durante o jogo
+        DesenhaMensagemDobraEnergia();
+        DesenhaMensagemReduzEnergia();
         
 
     }

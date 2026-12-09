@@ -67,18 +67,18 @@ bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS])
     return consulta_tile(mapa, linha, coluna) == 'S';
 }
 
-static float TempoMensagemDobra = 0.0f; // quanto tempo falta para o aviso sumir 
-static float TempoMensagemReduz = 0.0f;
+static float tempoMensagemDobra = 0.0f; // quanto tempo falta para o aviso sumir 
+static float tempoMensagemReduz = 0.0f;
  
-void definirTempoMensagemDobra(float segundos) {
-    tempoMensagemDobra = segundos;
+// Essas funções ligam o aviso no case da função usarColetavel, isso que ativa a DesenhaMensagemDobraEnergia, no final da main, porque "liga" o static tempoMensagemDobra
+void mensagemDobraEnergia(void) {
+    tempoMensagemDobra = 1.0f;
 }
-void definirTempoMensagemReduz(float segundos) {
-    tempoMensagemReduz = segundos;
+void mensagemReduzEnergia(void) {
+    tempoMensagemReduz = 1.0f;
 }
 
-void mensagemDobraEnergia (void) {
-    definirTempoMensagemDobra(0.5f);
+void DesenhaMensagemDobraEnergia (void) {
     if (tempoMensagemDobra <= 0.0f)
         return;
  
@@ -87,7 +87,7 @@ void mensagemDobraEnergia (void) {
         int largura = GetScreenWidth();
         int altura = GetScreenHeight();
  
-        Color corTema = DARKBLUE;
+        Color corTema = DARKGREEN;
     
         const char *titulo;
         const char *motivo;
@@ -100,7 +100,7 @@ void mensagemDobraEnergia (void) {
         DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));
  
        // painel claro com cantos arredondados
-       Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.70f};
+       Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.50f};
        DrawRectangleRounded(painel, 0.08f, 12, RAYWHITE);
        // DrawRectangleRounded((Rectangle){ posX, posY, width, height }, arredondamento, segments, color)
  
@@ -114,17 +114,16 @@ void mensagemDobraEnergia (void) {
        }
 
 
-void mensagemReduzEnergia(void) {
-    definirTempoMensagemReduz(0.5f);
-    if (TempoMensagemReduz <= 0.0f)
+void DesenhaMensagemReduzEnergia(void) {
+    if (tempoMensagemReduz <= 0.0f)
         return;
  
-    TempoMensagemReduz -= GetFrameTime(); //funciona um cronometro de parada
+    tempoMensagemReduz -= GetFrameTime(); //funciona um cronometro de parada
 
     int largura = GetScreenWidth();
     int altura = GetScreenHeight();
  
-    Color corTema = DARKBLUE;
+    Color corTema = RED;
     
     const char *titulo;
     const char *motivo;
@@ -137,7 +136,7 @@ void mensagemReduzEnergia(void) {
     DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));
  
     // painel claro com cantos arredondados
-    Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.70f};
+    Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.50f};
     DrawRectangleRounded(painel, 0.08f, 12, RAYWHITE);
     // DrawRectangleRounded((Rectangle){ posX, posY, width, height }, arredondamento, segments, color)
  

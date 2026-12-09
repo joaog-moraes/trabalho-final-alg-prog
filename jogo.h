@@ -18,6 +18,7 @@
 #define VITORIA 1
 #define DERROTA 2
 #define DESISTIR 3
+#define ENCERRAR 4
  
 //map 
  
@@ -76,10 +77,10 @@ int verificarFim(Jogador *jogador, char mapa[][COLUNAS]);
 bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]);
 void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
 void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]);
-void mensagemDobraEnergia ();
-void mensagemReduzEnergia();
-void definirTempoMensagemReduz(float segundos);
-void definirTempoMensagemDobra(float segundos);
+void mensagemDobraEnergia (void);
+void mensagemReduzEnergia(void);
+void DesenhaMensagemDobraEnergia(void);
+void DesenhaMensagemReduzEnergia(void);
  
 //game 
 void desenharHUD(Jogador *jogador, Jogo *jogo);

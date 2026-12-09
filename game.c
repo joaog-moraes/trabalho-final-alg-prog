@@ -20,7 +20,7 @@ void definirAviso(float segundos)
  
 // Desenha o aviso de obstaculo enquanto ainda houver tempo
 void avisoBateObstaculo(void)
-{
+{ 
     if (tempoAviso <= 0.0f)
         return;
  
@@ -66,6 +66,10 @@ void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado)
     {
         motivo = "Sua energia acabou.";
     }
+    else if(estado == DESISTIR)
+    {
+        motivo = "Voce desistiu do jogo.";
+    }
 
  
     // escurece o jogo atrás do painel
@@ -90,8 +94,8 @@ void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado)
     DrawText(resumo, largura / 2 - MeasureText(resumo, 22) / 2, (int)painel.y + 195, 22, GRAY);
  
     // opções
-    const char *op1 = "ENTER - Jogar de novo";
-    const char *op2 = "Q - Sair";
+    const char *op1 = "R - Jogar de novo";
+    const char *op2 = "G - Encerrar o jogo";
     DrawText(op1, largura / 2 - MeasureText(op1, 28) / 2, (int)painel.y + 280, 28, corTema);
     DrawText(op2, largura / 2 - MeasureText(op2, 28) / 2, (int)painel.y + 325, 28, DARKGRAY);
 }
