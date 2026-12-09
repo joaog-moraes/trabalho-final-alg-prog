@@ -1,14 +1,19 @@
 //Máquina de estados, menu, HUD e placar
 #include "jogo.h"
  
-void desenharHUD(Jogador *jogador, Jogo *jogo)
+void desenharHUD(Jogador *jogador, Jogo *jogo, Textura *textura)
 {
     //DrawText(texto, posX, posY, tamanhoFonte, cor);
-    DrawText(TextFormat("Energia: %d", jogador->energia), TILE / 4.0, 8.5 * TILE, TILE / 1.25, GREEN);
-    DrawText(TextFormat("Ovos: %d/%d", jogador->cristais, CRISTAIS_INICIAL), TILE / 4.0, 9.5 * TILE, TILE/1.25, ORANGE);
-    DrawText(TextFormat("Turno: %d", jogo->turno), TILE / 4.0,  10.5 * TILE, TILE/1.25, BLACK);
+    DrawTexture(textura->imagemFundo, 0, TILE * 8, WHITE);
+    DrawText(TextFormat("Energia: %d", jogador->energia), TILE / 4.0  + 2, 8.5 * TILE + 2, TILE / 1.25, DARKGRAY);
+    DrawText(TextFormat("Ovos: %d/%d", jogador->cristais, CRISTAIS_INICIAL), TILE / 4.0 + 2, 9.5 * TILE + 2, TILE/1.25, DARKGRAY);
+    DrawText(TextFormat("Turno: %d", jogo->turno), TILE / 4.0 + 2,  10.5 * TILE + 2, TILE/1.25, DARKGRAY);
+    DrawText(TextFormat("Desistir: pressione Q"), TILE / 4.0 + 2,  11.5 * TILE + 2, TILE/1.25, DARKGRAY);
+    DrawText(TextFormat("Energia: %d", jogador->energia), TILE / 4.0, 8.5 * TILE, TILE / 1.25, WHITE);
+    DrawText(TextFormat("Ovos: %d/%d", jogador->cristais, CRISTAIS_INICIAL), TILE / 4.0, 9.5 * TILE, TILE/1.25, WHITE);
+    DrawText(TextFormat("Turno: %d", jogo->turno), TILE / 4.0,  10.5 * TILE, TILE/1.25, WHITE);
     DrawText(TextFormat("Desistir: pressione Q"), TILE / 4.0,  11.5 * TILE, TILE/1.25, RED);
-}
+    }
  
 static float tempoAviso = 0.0f; // quanto tempo falta para o aviso sumir 
  

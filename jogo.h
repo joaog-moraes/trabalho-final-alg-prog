@@ -22,6 +22,7 @@
 //map 
  
 typedef struct{
+    Texture2D imagemFundo;
     Texture2D texturaChao;
     Texture2D texturaEvento;
     Texture2D texturaCristal;
@@ -86,7 +87,7 @@ void DesenhaMensagemDobraEnergia(void);
 void DesenhaMensagemReduzEnergia(void);
  
 //game 
-void desenharHUD(Jogador *jogador, Jogo *jogo);
+void desenharHUD(Jogador *jogador, Jogo *jogo, Textura *textura);
 void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado);
 void definirAviso(float segundos); // liga o aviso de obstaculo (0 desliga)
 void avisoBateObstaculo(void);     // desenha o aviso enquanto o tempo nao acabar
