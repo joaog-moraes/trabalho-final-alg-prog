@@ -60,6 +60,7 @@ typedef struct
     Sound som_vitoria;
     int turno;
     int linhas, colunas;
+    int min_cristais;
 } Jogo;
  
 void atualizarPosicao(Jogador *jogador, Jogo* jogo, char mapa[][COLUNAS]);
@@ -75,9 +76,9 @@ void usarColetavel(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
 void coletarCristais(Jogador *jogador, Jogo *jogo); //*
 void coletarArmadilha(Jogador *jogador, Jogo *jogo); // *
 void coletarEvento(Jogador *jogador, Jogo *jogo); // *
-int verificarFim(Jogador *jogador, char mapa[][COLUNAS]);
-bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]);
-void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
+int verificarFim(Jogador *jogador, char mapa[][COLUNAS]); // *
+bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]); // *
+void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]); // *
 void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]);
 void mensagemDobraEnergia (void);
 void mensagemReduzEnergia(void);

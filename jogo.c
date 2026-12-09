@@ -71,7 +71,6 @@ void desenharTelaFinal(Jogador *jogador, Jogo *jogo, int estado)
         motivo = "Voce desistiu do jogo.";
     }
 
- 
     // escurece o jogo atrás do painel
     //DrawRectangle(posX, posY, width, height, color)
     DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));

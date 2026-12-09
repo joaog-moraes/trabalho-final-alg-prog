@@ -22,7 +22,7 @@ void coletarArmadilha(Jogador *jogador, Jogo *jogo)
 
 void coletarEvento(Jogador *jogador, Jogo *jogo)
 {
-    Vector2 posicao_inicial = {100,100};
+    Vector2 posicao_inicial = {TILE * 2, TILE * 2};
     jogador->posicao = posicao_inicial;
     PlaySound(jogo->som_evento);
 }
@@ -181,6 +181,7 @@ int verificarFim(Jogador *jogador, char mapa[][COLUNAS])
 }
 
 void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]) {
+    
     int largura = GetScreenWidth();
     int altura = GetScreenHeight();
  
