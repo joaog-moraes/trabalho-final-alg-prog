@@ -8,6 +8,8 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
     FILE *arq;
     char texto[64]; // guarda uma linha do arquivo por vez
     int linhas_arq, colunas_arq;
+    int energia_arq;
+    int cristais_arq;
     int i, j;
 
     arq = fopen(nome_arquivo, "r");
@@ -35,6 +37,30 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
 
     // descarta o resto da primeira linha (o '\n' que sobrou depois do fscanf)
     fgets(texto, sizeof(texto), arq);
+
+
+    // pega a energia e o numero minimo de cristais (2a linha do arquivo)
+    if (fscanf(arq, "%d" "%d", &energia_arq, &cristais_arq) !=2 ) {
+        printf("As informações de energia e cristais são inválidas. Esperado: energiaInicial cristaisMinimos");
+        fclose(arq);
+        return 0;
+    }
+
+    if(energia_arq != ENERGIA_INICIAL) {
+        printf("Energia inicial não corresponde com a energia necessária para iniciar o jogo");
+        fclose(arq);
+        return 0;
+    }
+
+    if(cristais_arq > CRISTAIS_INICIAL) {
+        printf("Quantidade mínima de cristais do arquivo é superior à quantidade máxima de cristais do jogo");
+        fclose(arq);
+        return 0;
+    }
+
+     // descarta o resto da segunda linha (o '\n' que sobrou depois do fscanf)
+    fgets(texto, sizeof(texto), arq);
+    
 
     // le o mapa: uma linha do arquivo para cada linha da matriz
     for (i = 0; i < LINHAS; i++)
@@ -198,7 +224,6 @@ void desenha_mapa(char mapa[][COLUNAS], Textura *textura)
                 DrawTexturePro(textura->texturaChao, (Rectangle){0, 0, textura->texturaChao.width, textura->texturaChao.height}, (Rectangle){x, y, TILE, TILE}, (Vector2){0.0f, 0.0f}, 0.0f, WHITE);
                 break;
             }
-         
         }
     }
 }
