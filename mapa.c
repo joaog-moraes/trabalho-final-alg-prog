@@ -66,9 +66,60 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
 
 int carregar_mapa(char mapa[][COLUNAS])
 {
-    return leitura_arq(mapa, ARQUIVO_MAPA);
+    leitura_arq(mapa, ARQUIVO_MAPA);
+    return verificar_mapa(mapa);
+
 }
 
+int verificar_mapa(char mapa[][COLUNAS])
+{
+    int i, j;
+    int contador_saida = 0;
+    int contador_player = 0;
+
+    for (i = 0; i < LINHAS; i++)
+    {
+        for (j = 0; j < COLUNAS; j++)
+        {
+            char tile = mapa[i][j];
+
+            // Verifica se o tile é válido
+            if (tile != '#' && tile != '.' && tile != 'C' && tile != 'R' &&
+                tile != 'A' && tile != 'E' && tile != 'S' && tile != 'P')
+            {
+                printf("Mapa invalido: tile '%c' na posicao (%d, %d) nao e valido.\n", tile, i, j);
+                return 0;
+            }
+
+            // Conta o número de saídas
+            if (tile == 'S')
+            {
+                contador_saida++;
+            }
+
+            if(tile == 'P')
+            {
+                contador_player++;
+            }
+        }
+    }
+
+    // Verifica se há exatamente uma saída
+    if (contador_saida != 1)
+    {
+        printf("Mapa invalido: deve haver exatamente uma saida, mas foram encontradas %d.\n", contador_saida);
+        return 0;
+    }
+
+    // Verifica se há exatamente um jogador
+    if (contador_player != 1)
+    {
+        printf("Mapa invalido: deve haver exatamente um jogador, mas foram encontrados %d.\n", contador_player);
+        return 0;
+    }
+
+    return 1; // Mapa válido
+}
 // consulta posicao
 
 char consulta_tile(char mapa[][COLUNAS], int linha, int coluna)

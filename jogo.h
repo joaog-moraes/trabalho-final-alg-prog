@@ -36,6 +36,7 @@ typedef struct{
 int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo); // le o mapa de um .txt (1 = ok, 0 = erro)
 int carregar_mapa(char mapa[][COLUNAS]); 
 char consulta_tile(char mapa[][COLUNAS], int linha, int coluna);
+int verificar_mapa(char mapa[][COLUNAS]); // verifica se o mapa é válido (1 = ok, 0 = invalido)
 void desenha_mapa(char mapa[][COLUNAS], Textura *textura);
  
 //player 
