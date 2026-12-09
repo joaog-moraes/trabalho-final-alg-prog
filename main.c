@@ -42,6 +42,7 @@ int main()
     InitAudioDevice();
     SetTargetFPS(60);
 
+    textura.imagemFundo = LoadTexture("assets/sprites/praia-hud.png");
     textura.texturaJogador = LoadTexture("assets/sprites/pato-jogador.png");
     textura.texturaChao = LoadTexture("assets/sprites/agua-chao.png");
     textura.texturaParede = LoadTexture("assets/sprites/areia-parede.png");
@@ -93,7 +94,7 @@ int main()
         ClearBackground(WHITE);
 
         desenha_mapa(mapa, &textura);
-        desenharHUD(&jogador, &jogo);
+        desenharHUD(&jogador, &jogo, &textura);
         desenharJogador(&jogador, &textura);
 
         if (estado != ROLANDO)
@@ -117,6 +118,7 @@ int main()
     UnloadSound(jogo.som_vida);
     UnloadSound(jogo.som_vitoria);
     
+    UnloadTexture(textura.imagemFundo);
     UnloadTexture(textura.texturaJogador);
     UnloadTexture(textura.texturaChao);
     UnloadTexture(textura.texturaParede);
@@ -124,7 +126,7 @@ int main()
     UnloadTexture(textura.texturaEvento);
     UnloadTexture(textura.texturaArmadilha);
     UnloadTexture(textura.texturaSaida);
-    
+
     CloseAudioDevice();
     CloseWindow();
     return 0;
