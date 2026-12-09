@@ -11,7 +11,7 @@
                      +---------------------------------+
                                       |
                      +---------------------------------+
-                     |              game.h             |
+                     |              jogo.h             |
                      |   Constantes, enum de estados   |
                      |     e structs comuns (A + B)    |
                      +---------------------------------+
@@ -23,15 +23,16 @@
 |      INTEGRANTE A: JOÃO     |               |     INTEGRANTE B: BRYAN     |
 |      (Jogador e Regras)     |               |    (Mundo e Experiência)    |
 |                             |               |                             |
-| * player.h / player.c       |               | * map.h / map.c             |
-|   - struct Player           |[Tiles e sons] |   - Leitura dos mapas .txt  |
+| *      player.c             |               | *         map.c             |
+|   - struct Player           |[Tiles e sons] |   - Leitura do mapa.txt     |
 |   - Movimento e física      |==============>|   - Renderização da fase    |
-|   - Colisão Jogador x Mapa  |  (A chama B)  |   - MapaTileSolido()        |
+|   - Colisão Jogador x Mapa  |  (A chama B)  |   - Consulta de tiles       |
 |   - Animação de sprites     |               |                             |
-|                             | B não conhece | * game.c (usa o game.h)     |
-| * events.h / events.c       |   o Player    |   - Máquina de estados      |
-|   - Colisão: itens/inimigos |               |   - Menu, HUD e placar      |
-|   - Pontuação e vidas       |               |                             |
+|                             | B não conhece | *        game.c             |
+| *        events.c           |   o Player    |   - Máquina de estados      |
+|   - Colisão: itens/eventos  |               |   - Menu, HUD e placar      |
+|   - Cristais obtidos        |               |                             |
+|   - Turnos                  |               |                             |
 |   - Vitória / Derrota       |               |                             |
 |                             |               |                             |
 +-----------------------------+               +-----------------------------+
@@ -48,8 +49,9 @@
 jogo-raylib/
 ├── assets/
 │   ├── fonts/          <-- Fontes do jogo (.ttf)                    [A + B]
-│   ├── maps/           <-- Mapas em texto (.txt)                    [B]
-│   └── sprites/        <-- Imagens e animações (.png)               [A]
+│   ├── maps/           <-- Mapa em texto (.txt)                       [B]
+│   └── sprites/        <-- Imagens e animações (.png)                 [A]
+│   └── audio/          <-- Audios do jogo (.mp3)                      [A]
 │
 ├── .gitignore          <-- Regras do Git
 ├── Makefile            <-- Compilação
@@ -59,21 +61,21 @@ jogo-raylib/
 ├── game.h              <-- Constantes, estados e structs            [A + B]
 │
 ├── INTEGRANTE A: JOÃO (Jogador e Regras)
-│   ├── player.h / player.c
-│   │    - struct Player
-│   │    - Movimento e física (pulo, gravidade)
-│   │    - Colisão Jogador x Mapa (usa MapaTileSolido)
+│   ├──        player.c
+│   │    - struct Jogador, Jogo
+│   │    - Colisão Jogador x Mapa (usa consultaTile)
 │   │    - Animação de sprites
-│   └── events.h / events.c
-│        - Colisão com itens e inimigos
-│        - Pontuação e vidas
+│   └──        events.c
+│        - Colisão com cristais e eventos
+│        - Energia e cristais
 │        - Regras de vitória / derrota
 │
 └── INTEGRANTE B: BRYAN (Mundo e Experiência)
-    ├── map.h / map.c
+    ├──           map.c
     │    - Leitura dos mapas .txt
     │    - Renderização da fase
-    │    - Função MapaTileSolido()
+    │    - Função consultaTile()
     ├── game.c
-    │    - Máquina de estados (Menu/Game/Pause/GameOver)
-    │    - HUD e placar de pontos
+    │    - Máquina de estados
+    │    - HUD (cristais, energia, turnos)
+    |    - Avisos (bater em obstáculo, desistência, vitória, derrota)

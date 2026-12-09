@@ -194,7 +194,7 @@ void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]) {
     DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));
  
     // painel claro com cantos arredondados
-    Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.70f};
+    Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.50f};
     DrawRectangleRounded(painel, 0.08f, 12, RAYWHITE);
     // DrawRectangleRounded((Rectangle){ posX, posY, width, height }, arredondamento, segments, color)
  
