@@ -40,7 +40,6 @@ void determinarPosicao(Jogador *jogador, char mapa[][COLUNAS]) // determina a po
     }
 }
 
-
 void atualizarPosicao(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]) // verifica se a posicao do jogador é valida, se sim, move o jogador
 {
     int linha_destino, coluna_destino;
