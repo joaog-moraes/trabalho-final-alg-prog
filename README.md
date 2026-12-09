@@ -42,7 +42,10 @@ João fez as funções de interação com eventos, a funções do jogador a incl
 
 ### Caminho para vitória:
 Partindo da posição inicial: 
-
+direita -> direita -> baixo -> baixo -> esquerda -> esquerda -> baixo -> baixo -> baixo \
+-> direita -> direita -> direita -> direita -> direita -> direita -> cima -> cima -> cima \
+-> cima -> cima -> direita -> direita -> direita -> direita -> direita -> direita \
+-> direita -> baixo -> baixo -> baixo -> baixo -> baixo
 
 ### Testes realizados e resultados:
 
