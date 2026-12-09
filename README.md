@@ -46,21 +46,20 @@ direita -> direita -> baixo -> baixo -> esquerda -> esquerda -> baixo -> baixo -
 -> direita -> baixo -> baixo -> baixo -> baixo -> baixo
 
 ### Testes realizados e resultados:
-| Teste | Como testar | Resultado esperado |
-|---|---|---|
-| Carregamento do mapa | iniciar o jogo | mapa do arquivo aparece corretamente na tela |
-| Arquivo ausente | remover ou renomear o arquivo | mensagem clara; programa encerra sem travar; terminal normal |
-| Arquivo malformado | linha curta, símbolo inválido ou dois `P` | mensagem clara; programa encerra sem travar |
-| Tela pequena (ncurses) | iniciar em um terminal menor que o necessário | mensagem clara com o tamanho necessário; programa encerra sem travar |
-| Movimento bloqueado | tentar entrar em `#` | posição, energia e turnos não mudam; mensagem aparece |
-| Limite | tentar sair do mapa | posição, energia e turnos não mudam; mensagem aparece |
-| Coleta | entrar em `C` | cristais aumentam; casa vira `.` |
-| Evento positivo | entrar em `R` | energia aumenta conforme a regra documentada; mensagem aparece |
-| Evento negativo | entrar em `A` | energia diminui (sem ficar negativa); mensagem aparece |
-| Evento consumido | voltar à casa de um evento | nenhum efeito novo |
-| Saída sem requisito | entrar em `S` cedo demais | partida continua; mínimo de cristais é informado |
-| Vitória | chegar a `S` com cristais suficientes | tela de fim mostra vitória |
-| Derrota | gastar a energia até zero | tela de fim mostra derrota |
-| Desistência | pressionar a tecla de desistir | tela de fim mostra desistência |
-| Jogar novamente | escolher `R` (ou `r`) | nova partida com mapa, energia, cristais, turnos e posição reiniciados |
-| Sair | escolher `Q` (ou `q`) | programa encerra; terminal ou janela fecha |
+| Teste | Resultado |
+|---|---|
+| Carregamento do mapa | mapa do arquivo aparece corretamente na tela |
+| Arquivo ausente | mensagem clara; programa encerra sem travar; terminal normal |
+| Arquivo malformado | mensagem clara; programa encerra sem travar |
+| Movimento bloqueado | posição, energia e turnos não mudam; mensagem aparece |
+| Limite | posição, energia e turnos não mudam; mensagem aparece |
+| Coleta | cristais aumentam; casa vira `.` |
+| Evento positivo | energia aumenta conforme a regra documentada; mensagem aparece |
+| Evento negativo | energia diminui (sem ficar negativa); mensagem aparece |
+| Evento consumido | nenhum efeito novo |
+| Saída sem requisito | partida continua; mínimo de cristais é informado |
+| Vitória | tela de fim mostra vitória |
+| Derrota | ela de fim mostra derrota |
+| Desistência | tela de fim mostra desistência |
+| Jogar novamente | nova partida com mapa, energia, cristais, turnos e posição reiniciados |
+| Sair | programa encerra; terminal ou janela fecha |
