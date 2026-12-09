@@ -213,7 +213,7 @@ void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]) {
 
 void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS])
 {
-    carregar_mapa(mapa);           // recarrega o mapa (do arquivo ou, se falhar, do criar_mapa)
+    carregar_mapa(mapa, jogo, jogador);           // recarrega o mapa (do arquivo ou, se falhar, do criar_mapa)
     definirAviso(0.0f);            // apaga qualquer aviso de obstaculo que ainda estivesse na tela
     jogo->turno = 0;
     jogador->energia = ENERGIA_INICIAL;

@@ -19,7 +19,7 @@ int main()
     
     char mapa[LINHAS][COLUNAS];
     
-    if (!carregar_mapa(mapa))
+    if (!carregar_mapa(mapa, &jogo, &jogador))
     {
         printf("Erro: nao foi possivel carregar o mapa. Encerrando.\n");
         return 1;
@@ -34,8 +34,6 @@ int main()
     }
 
     jogo.turno = 0;
-    jogador.energia = ENERGIA_INICIAL;
-    jogador.cristais = 0;
     jogador.angulo = 180;
 
     InitWindow(screenWidht, screenHeight, "Expedicao na ilha dos patos");

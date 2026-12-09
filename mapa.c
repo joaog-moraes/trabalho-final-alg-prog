@@ -2,14 +2,10 @@
 #include "jogo.h"
 #include "raylib.h"
 
-
-int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
+int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo, Jogo * jogo, Jogador *jogador)
 {
     FILE *arq;
     char texto[64]; // guarda uma linha do arquivo por vez
-    int linhas_arq, colunas_arq;
-    int energia_arq;
-    int cristais_arq;
     int i, j;
 
     arq = fopen(nome_arquivo, "r");
@@ -20,17 +16,17 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
     }
 
     // le as dimensoes do mapa (1a linha do arquivo)
-    if (fscanf(arq, "%d %d", &linhas_arq, &colunas_arq) != 2)
+    if (fscanf(arq, "%d %d", &jogo->linhas, &jogo->colunas) != 2)
     {
         printf("Arquivo %s: primeira linha invalida (esperado: linhas colunas).\n", nome_arquivo);
         fclose(arq);
         return 0;
     }
 
-    if (linhas_arq != LINHAS || colunas_arq != COLUNAS)
+    if (jogo->linhas != LINHAS || jogo->colunas != COLUNAS)
     {
         printf("Arquivo %s: tamanho %dx%d, mas o jogo espera %dx%d.\n",
-               nome_arquivo, linhas_arq, colunas_arq, LINHAS, COLUNAS);
+               nome_arquivo, jogo->linhas, jogo->colunas, LINHAS, COLUNAS);
         fclose(arq);
         return 0;
     }
@@ -38,21 +34,20 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
     // descarta o resto da primeira linha (o '\n' que sobrou depois do fscanf)
     fgets(texto, sizeof(texto), arq);
 
-
     // pega a energia e o numero minimo de cristais (2a linha do arquivo)
-    if (fscanf(arq, "%d" "%d", &energia_arq, &cristais_arq) !=2 ) {
+    if (fscanf(arq, "%d" "%d", &jogador->energia, &jogo->min_cristais) !=2 ) {
         printf("As informações de energia e cristais são inválidas. Esperado: energiaInicial cristaisMinimos");
         fclose(arq);
         return 0;
     }
 
-    if(energia_arq != ENERGIA_INICIAL) {
+    if(jogador->energia != ENERGIA_INICIAL) {
         printf("Energia inicial não corresponde com a energia necessária para iniciar o jogo");
         fclose(arq);
         return 0;
     }
 
-    if(cristais_arq > CRISTAIS_INICIAL) {
+    if(jogo->min_cristais > CRISTAIS_INICIAL) {
         printf("Quantidade mínima de cristais do arquivo é superior à quantidade máxima de cristais do jogo");
         fclose(arq);
         return 0;
@@ -90,9 +85,9 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
     return 1;
 }
 
-int carregar_mapa(char mapa[][COLUNAS])
+int carregar_mapa(char mapa[][COLUNAS], Jogo *jogo, Jogador *jogador)
 {
-    leitura_arq(mapa, ARQUIVO_MAPA);
+    leitura_arq(mapa, ARQUIVO_MAPA, jogo, jogador);
     return verificar_mapa(mapa);
 
 }

@@ -18,7 +18,29 @@
 #define DERROTA 2
 #define DESISTIR 3
 #define ENCERRAR 4
+
+typedef struct 
+{
+    Music musica;
+    Sound som_obstaculo;
+    Sound som_armadilha;
+    Sound som_vida;
+    Sound som_evento;
+    Sound som_derrota;
+    Sound som_vitoria;
+    int turno;
+    int linhas, colunas;
+    int min_cristais;
+} Jogo;
  
+typedef struct
+{
+    Vector2 posicao;
+    int energia;
+    int cristais;
+    float angulo; //angulo da rotacao
+} Jogador;
+
 //map 
  
 typedef struct{
@@ -34,35 +56,14 @@ typedef struct{
     Texture2D texturaEnergia;
 }Textura;
  
-int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo); // le o mapa de um .txt (1 = ok, 0 = erro)
-int carregar_mapa(char mapa[][COLUNAS]); 
+int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo, Jogo *jogo, Jogador *jogador); // le o mapa de um .txt (1 = ok, 0 = erro)
+int carregar_mapa(char mapa[][COLUNAS], Jogo *jogo, Jogador *jogador); 
 char consulta_tile(char mapa[][COLUNAS], int linha, int coluna);
 int verificar_mapa(char mapa[][COLUNAS]); // verifica se o mapa é válido (1 = ok, 0 = invalido)
 void desenha_mapa(char mapa[][COLUNAS], Textura *textura);
  
 //player 
- 
-typedef struct
-{
-    Vector2 posicao;
-    int energia;
-    int cristais;
-    float angulo; //angulo da rotacao
-} Jogador;
- 
-typedef struct 
-{
-    Music musica;
-    Sound som_obstaculo;
-    Sound som_armadilha;
-    Sound som_vida;
-    Sound som_evento;
-    Sound som_derrota;
-    Sound som_vitoria;
-    int turno;
-    int linhas, colunas;
-    int min_cristais;
-} Jogo;
+
  
 void atualizarPosicao(Jogador *jogador, Jogo* jogo, char mapa[][COLUNAS]);
 Vector2 calcularDestino(Jogador *jogador); 
