@@ -8,7 +8,6 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo)
     FILE *arq;
     char texto[64]; // guarda uma linha do arquivo por vez
     int linhas_arq, colunas_arq;
-    int energia, min_cristais;
     int i, j;
 
     arq = fopen(nome_arquivo, "r");
