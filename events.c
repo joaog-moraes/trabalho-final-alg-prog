@@ -2,28 +2,32 @@
 #include "jogo.h"
 
 
-void coletarEnergia(Jogador *jogador)
+void coletarEnergia(Jogador *jogador, Jogo *jogo)
 {
     jogador->energia *= 2;
+    PlaySound(jogo->som_vida);
 }
 
-void coletarCristais(Jogador *jogador)
+void coletarCristais(Jogador *jogador, Jogo *jogo)
 {
     jogador->cristais++;
+    PlaySound(jogo->som_evento);
 }
 
-void coletarArmadilha(Jogador *jogador)
+void coletarArmadilha(Jogador *jogador, Jogo *jogo)
 {
     jogador->energia /=2;
+    PlaySound(jogo->som_armadilha);
 }
 
-void coletarEvento(Jogador *jogador)
+void coletarEvento(Jogador *jogador, Jogo *jogo)
 {
     Vector2 posicao_inicial = {100,100};
     jogador->posicao = posicao_inicial;
+    PlaySound(jogo->som_evento);
 }
 
-void usarColetavel(Jogador *jogador, char mapa[][COLUNAS])
+void usarColetavel(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS])
 {
     int linha_destino, coluna_destino;
     char retorno_tile;
@@ -36,24 +40,24 @@ void usarColetavel(Jogador *jogador, char mapa[][COLUNAS])
     {
     case 'R':
         mensagemDobraEnergia();
-        coletarEnergia(jogador);
+        coletarEnergia(jogador, jogo);
         mapa[linha_destino][coluna_destino] = '.';
 
         break;
     case 'C':
-        coletarCristais(jogador);
+        coletarCristais(jogador, jogo);
         mapa[linha_destino][coluna_destino] = '.';
         break;
     case 'A':
         mensagemReduzEnergia();
-        coletarArmadilha(jogador);
+        coletarArmadilha(jogador, jogo);
         mapa[linha_destino][coluna_destino] = '.';
         break;
     case 'P':
         mapa[linha_destino][coluna_destino] = '.';
         break;
     case 'E':
-        coletarEvento(jogador);    
+        coletarEvento(jogador, jogo);    
     mapa[linha_destino][coluna_destino] = '.';
         break;
     }

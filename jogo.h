@@ -1,4 +1,3 @@
-
 #ifndef JOGO_H 
 #define JOGO_H 
  
@@ -51,9 +50,15 @@ typedef struct
  
 typedef struct 
 {
+    Music musica;
+    Sound som_obstaculo;
+    Sound som_armadilha;
+    Sound som_vida;
+    Sound som_evento;
+    Sound som_derrota;
+    Sound som_vitoria;
     int turno;
     int linhas, colunas;
-    char mensagem[TAM_MSG];
 } Jogo;
  
 void atualizarPosicao(Jogador *jogador, Jogo* jogo, char mapa[][COLUNAS]);
@@ -64,15 +69,14 @@ void determinarPosicao(Jogador *jogador, char mapa[][COLUNAS]);
  
 //eventos 
  
-void desenharJogo(); //
 void coletarCristal(); // 
 void eventoAleatorio(); // 
 void entrarArmadilha(); // 
-void coletarEnergia(Jogador *jogador); //
-void usarColetavel(Jogador *jogador, char mapa[][COLUNAS]);
-void coletarCristais(Jogador *jogador);
-void coletarArmadilha(Jogador *jogador);
-void coletarEvento();
+void coletarEnergia(Jogador *jogador, Jogo *jogo); //
+void usarColetavel(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
+void coletarCristais(Jogador *jogador, Jogo *jogo);
+void coletarArmadilha(Jogador *jogador, Jogo *jogo);
+void coletarEvento(Jogador *jogador, Jogo *jogo);;
 int verificarFim(Jogador *jogador, char mapa[][COLUNAS]);
 bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]);
 void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
