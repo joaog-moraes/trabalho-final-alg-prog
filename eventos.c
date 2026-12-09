@@ -76,10 +76,10 @@ static float tempoMensagemReduz = 0.0f;
  
 // Essas funções ligam o aviso no case da função usarColetavel, isso que ativa a DesenhaMensagemDobraEnergia, no final da main, porque "liga" o static tempoMensagemDobra
 void mensagemDobraEnergia(void) {
-    tempoMensagemDobra = 1.0f;
+    tempoMensagemDobra = 0.5f;
 }
 void mensagemReduzEnergia(void) {
-    tempoMensagemReduz = 1.0f;
+    tempoMensagemReduz = 0.5f;
 }
 
 void DesenhaMensagemDobraEnergia (void) {
@@ -153,8 +153,6 @@ void DesenhaMensagemReduzEnergia(void) {
     DrawText(motivo, largura / 2 - MeasureText(motivo, 24) / 2, (int)painel.y + 150, 24, DARKGRAY);
     
 }
-
-
 
 int verificarFim(Jogador *jogador, char mapa[][COLUNAS])
 {

@@ -69,14 +69,11 @@ void determinarPosicao(Jogador *jogador, char mapa[][COLUNAS]);
  
 //eventos 
  
-void coletarCristal(); // 
-void eventoAleatorio(); // 
-void entrarArmadilha(); // 
-void coletarEnergia(Jogador *jogador, Jogo *jogo); //
+void coletarEnergia(Jogador *jogador, Jogo *jogo); // *
 void usarColetavel(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
-void coletarCristais(Jogador *jogador, Jogo *jogo);
-void coletarArmadilha(Jogador *jogador, Jogo *jogo);
-void coletarEvento(Jogador *jogador, Jogo *jogo);;
+void coletarCristais(Jogador *jogador, Jogo *jogo); //*
+void coletarArmadilha(Jogador *jogador, Jogo *jogo); // *
+void coletarEvento(Jogador *jogador, Jogo *jogo); // *
 int verificarFim(Jogador *jogador, char mapa[][COLUNAS]);
 bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]);
 void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);

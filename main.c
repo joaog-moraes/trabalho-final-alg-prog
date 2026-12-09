@@ -116,7 +116,7 @@ int main()
     UnloadSound(jogo.som_evento);
     UnloadSound(jogo.som_vida);
     UnloadSound(jogo.som_vitoria);
-
+    
     UnloadTexture(textura.texturaJogador);
     UnloadTexture(textura.texturaChao);
     UnloadTexture(textura.texturaParede);
@@ -124,6 +124,7 @@ int main()
     UnloadTexture(textura.texturaEvento);
     UnloadTexture(textura.texturaArmadilha);
     UnloadTexture(textura.texturaSaida);
+    
     CloseAudioDevice();
     CloseWindow();
     return 0;
