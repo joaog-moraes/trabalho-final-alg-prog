@@ -54,12 +54,13 @@ direita -> direita -> baixo -> baixo -> esquerda -> esquerda -> baixo -> baixo -
 | Movimento bloqueado | posição, energia e turnos não mudam; mensagem aparece |
 | Limite | posição, energia e turnos não mudam; mensagem aparece |
 | Coleta | cristais aumentam; casa vira `.` |
-| Evento positivo | energia aumenta conforme a regra documentada; mensagem aparece |
-| Evento negativo | energia diminui (sem ficar negativa); mensagem aparece |
+| Evento positivo | energia dobra; mensagem aparece |
+| Evento negativo | energia é reduzida pela metade, sem ficar negativa; mensagem aparece |
+| Evento da dupla | jogador volta à posição inicial |
 | Evento consumido | nenhum efeito novo |
 | Saída sem requisito | partida continua; mínimo de cristais é informado |
 | Vitória | tela de fim mostra vitória |
-| Derrota | ela de fim mostra derrota |
+| Derrota | tela de fim mostra derrota |
 | Desistência | tela de fim mostra desistência |
 | Jogar novamente | nova partida com mapa, energia, cristais, turnos e posição reiniciados |
-| Sair | programa encerra; terminal ou janela fecha |
+| Sair | programa encerra; janela fecha |
