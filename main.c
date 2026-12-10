@@ -10,15 +10,19 @@ int main()
     // Define as constantes de largura e altura da tela
     const int screenWidht = 800;
     const int screenHeight = 650;
-
+    
     Jogador jogador; // Definição de jogador
     Textura textura; // Definição textura
     Jogo jogo;       // Definicao do jogo
-    
+    int estado = ROLANDO;
+    int tocar = TOCA;
+    jogo.turno = 0;
+    jogador.angulo = 180;
+
     printf("Mapa modelo: \n");
-    
+
     char mapa[LINHAS][COLUNAS];
-    
+
     if (!carregar_mapa(mapa, &jogo, &jogador))
     {
         printf("Erro: nao foi possivel carregar o mapa. Encerrando.\n");
@@ -33,39 +37,19 @@ int main()
         printf("\n");
     }
 
-    jogo.turno = 0;
-    jogador.angulo = 180;
-
     InitWindow(screenWidht, screenHeight, "Expedicao na ilha dos patos");
     InitAudioDevice();
     SetTargetFPS(60);
 
-    textura.imagemFundo = LoadTexture("assets/sprites/praia-hud.png");
-    textura.texturaJogador = LoadTexture("assets/sprites/pato-jogador.png");
-    textura.texturaChao = LoadTexture("assets/sprites/agua-chao.png");
-    textura.texturaParede = LoadTexture("assets/sprites/areia-parede.png");
-    textura.texturaCristal = LoadTexture("assets/sprites/ovo-cristal-transparente.png");
-    textura.texturaEvento = LoadTexture("assets/sprites/bola-evento.png");
-    textura.texturaArmadilha = LoadTexture("assets/sprites/barbatana-armadilha.png");
-    textura.texturaEnergia = LoadTexture("assets/sprites/peixe-energia.png");
-    textura.texturaSaida = LoadTexture("assets/sprites/boia-saida.png");
+    carregarTexturas(&textura);
+    carregarAudio(&jogo);
 
-    jogo.musica = LoadMusicStream("assets/audio/musica-jogo.ogg");
-    jogo.som_armadilha = LoadSound("assets/audio/som-armadilha.wav");
-    jogo.som_derrota = LoadSound("assets/audio/som-derrota.wav");
-    jogo.som_evento = LoadSound("assets/audio/som-evento.wav");
-    jogo.som_vida = LoadSound("assets/audio/som-vida.wav");
-    jogo.som_vitoria = LoadSound("assets/audio/som-vitoria.wav");
-
-    PlayMusicStream(jogo.musica);
-
-    int estado = ROLANDO;
     while (!WindowShouldClose() && estado != ENCERRAR)
     {
-        UpdateMusicStream(jogo.musica);
+        tocarMusica(&jogo, &estado);
+        tocarEfeitos(&jogo, &estado, &tocar);
         if (IsKeyPressed(KEY_Q))
         {
-            PlaySound(jogo.som_derrota);
             estado = DESISTIR;
         }
         if (IsKeyPressed(KEY_G))
@@ -87,7 +71,7 @@ int main()
                 estado = ROLANDO;
             }
         }
-
+        
         BeginDrawing();
         ClearBackground(WHITE);
 
@@ -109,21 +93,8 @@ int main()
         EndDrawing();
     }
     
-    UnloadMusicStream(jogo.musica);
-    UnloadSound(jogo.som_armadilha);
-    UnloadSound(jogo.som_derrota);
-    UnloadSound(jogo.som_evento);
-    UnloadSound(jogo.som_vida);
-    UnloadSound(jogo.som_vitoria);
-    
-    UnloadTexture(textura.imagemFundo);
-    UnloadTexture(textura.texturaJogador);
-    UnloadTexture(textura.texturaChao);
-    UnloadTexture(textura.texturaParede);
-    UnloadTexture(textura.texturaCristal);
-    UnloadTexture(textura.texturaEvento);
-    UnloadTexture(textura.texturaArmadilha);
-    UnloadTexture(textura.texturaSaida);
+    descarregarAudio(&jogo);
+    descarregarTexturas(&textura);
 
     CloseAudioDevice();
     CloseWindow();

@@ -2,7 +2,7 @@
 #include "jogo.h"
 #include "raylib.h"
 
-int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo, Jogo * jogo, Jogador *jogador)
+int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo, Jogo *jogo, Jogador *jogador)
 {
     FILE *arq;
     char texto[64]; // guarda uma linha do arquivo por vez
@@ -35,32 +35,36 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo, Jogo * jogo, Jog
     fgets(texto, sizeof(texto), arq);
 
     // pega a energia e o numero minimo de cristais (2a linha do arquivo)
-    if (fscanf(arq, "%d" "%d", &jogador->energia, &jogo->min_cristais) !=2 ) {
+    if (fscanf(arq, "%d"
+                    "%d",
+               &jogador->energia, &jogo->min_cristais) != 2)
+    {
         printf("As informações de energia e cristais são inválidas. Esperado: energiaInicial cristaisMinimos");
         fclose(arq);
         return 0;
     }
 
-    if(jogador->energia != ENERGIA_INICIAL) {
+    if (jogador->energia != ENERGIA_INICIAL)
+    {
         printf("Energia inicial não corresponde com a energia necessária para iniciar o jogo");
         fclose(arq);
         return 0;
     }
 
-    if(jogo->min_cristais > CRISTAIS_INICIAL) {
+    if (jogo->min_cristais > CRISTAIS_INICIAL)
+    {
         printf("Quantidade mínima de cristais do arquivo é superior à quantidade máxima de cristais do jogo");
         fclose(arq);
         return 0;
     }
 
-     // descarta o resto da segunda linha (o '\n' que sobrou depois do fscanf)
+    // descarta o resto da segunda linha (o '\n' que sobrou depois do fscanf)
     fgets(texto, sizeof(texto), arq);
-    
 
     // le o mapa: uma linha do arquivo para cada linha da matriz
     for (i = 0; i < LINHAS; i++)
     {
-        if (fgets(texto, sizeof(texto), arq) == NULL) //le a linha e indica erro se houver
+        if (fgets(texto, sizeof(texto), arq) == NULL) // le a linha e indica erro se houver
         {
             printf("Arquivo %s: faltam linhas do mapa (li %d de %d).\n", nome_arquivo, i, LINHAS);
             fclose(arq);
@@ -77,7 +81,7 @@ int leitura_arq(char mapa[][COLUNAS], const char *nome_arquivo, Jogo * jogo, Jog
                 fclose(arq);
                 return 0;
             }
-            mapa[i][j] = texto[j]; //passa pra matriz o mapa linha por linha
+            mapa[i][j] = texto[j]; // passa pra matriz o mapa linha por linha
         }
     }
 
@@ -89,7 +93,6 @@ int carregar_mapa(char mapa[][COLUNAS], Jogo *jogo, Jogador *jogador)
 {
     leitura_arq(mapa, ARQUIVO_MAPA, jogo, jogador);
     return verificar_mapa(mapa);
-
 }
 
 int verificar_mapa(char mapa[][COLUNAS])
@@ -118,7 +121,7 @@ int verificar_mapa(char mapa[][COLUNAS])
                 contador_saida++;
             }
 
-            if(tile == 'P')
+            if (tile == 'P')
             {
                 contador_player++;
             }
@@ -146,7 +149,7 @@ int verificar_mapa(char mapa[][COLUNAS])
 char consulta_tile(char mapa[][COLUNAS], int linha, int coluna)
 {
 
-    //Verifica se a posição está dentro dos limites do mapa
+    // Verifica se a posição está dentro dos limites do mapa
     if (linha < 0 || linha >= LINHAS ||
         coluna < 0 || coluna >= COLUNAS)
     {
@@ -163,7 +166,7 @@ void desenha_mapa(char mapa[][COLUNAS], Textura *textura)
 {
     int i, j;
     int tamanho = TILE;
-    
+
     for (i = 0; i < LINHAS; i++)
     {
         for (j = 0; j < COLUNAS; j++)
@@ -174,8 +177,8 @@ void desenha_mapa(char mapa[][COLUNAS], Textura *textura)
 
             // Define o desenho de cada tile
 
-            // DrawTexturePro(textura, origem, destino, origemRotacao, rotacao, cor) 
-            
+            // DrawTexturePro(textura, origem, destino, origemRotacao, rotacao, cor)
+
             switch (mapa[i][j])
             {
 
@@ -221,4 +224,28 @@ void desenha_mapa(char mapa[][COLUNAS], Textura *textura)
             }
         }
     }
+}
+
+
+void carregarTexturas(Textura *textura){
+    textura->imagemFundo = LoadTexture("assets/sprites/praia-hud.png");
+    textura->texturaJogador = LoadTexture("assets/sprites/pato-jogador.png");
+    textura->texturaChao = LoadTexture("assets/sprites/agua-chao.png");
+    textura->texturaParede = LoadTexture("assets/sprites/areia-parede.png");
+    textura->texturaCristal = LoadTexture("assets/sprites/ovo-cristal-transparente.png");
+    textura->texturaEvento = LoadTexture("assets/sprites/bola-evento.png");
+    textura->texturaArmadilha = LoadTexture("assets/sprites/barbatana-armadilha.png");
+    textura->texturaEnergia = LoadTexture("assets/sprites/peixe-energia.png");
+    textura->texturaSaida = LoadTexture("assets/sprites/boia-saida.png");
+}
+
+void descarregarTexturas(Textura *textura){
+    UnloadTexture(textura->imagemFundo);
+    UnloadTexture(textura->texturaJogador);
+    UnloadTexture(textura->texturaChao);
+    UnloadTexture(textura->texturaParede);
+    UnloadTexture(textura->texturaCristal);
+    UnloadTexture(textura->texturaEvento);
+    UnloadTexture(textura->texturaArmadilha);
+    UnloadTexture(textura->texturaSaida);
 }

@@ -1,7 +1,7 @@
 // Jogador (Movimentação, Física, Sprites)
 #include "jogo.h"
 
-void desenharJogador(Jogador *jogador, Textura *textura)  // verifica o angulo correto e depois desenha o jogador
+void desenharJogador(Jogador *jogador, Textura *textura) // verifica o angulo correto e depois desenha o jogador
 {
     Rectangle origem = (Rectangle){0, 0, textura->texturaJogador.width, textura->texturaJogador.height};
     Rectangle destino = (Rectangle){jogador->posicao.x + TILE / 2, jogador->posicao.y + TILE / 2, TILE, TILE};
@@ -64,7 +64,7 @@ void atualizarPosicao(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]) // ver
             {
                 jogador->energia--;
             }
-            else 
+            else
             {
                 jogador->energia = 0;
             }
@@ -95,7 +95,7 @@ Vector2 calcularDestino(Jogador *jogador) // calcula o valor da posicao do jogad
     return destino;
 }
 
-bool testarMovimento() // verifica se alguma tecla de movimento esta pressionada 
+bool testarMovimento() // verifica se alguma tecla de movimento esta pressionada
 {
     if (IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_A) || IsKeyPressed(KEY_D) || IsKeyPressed(KEY_W) || IsKeyPressed(KEY_S))
         return true;
