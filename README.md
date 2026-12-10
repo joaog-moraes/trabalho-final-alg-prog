@@ -3,7 +3,7 @@ Você é um pato e deve salvar seus filhotes (ovos). \
 Encontre a saída antes que o tubarão te pegue ou que você se afogue!
 
 ## Sobre:
-Trata-se do trabalho final de Algorítmos e Programação (UFRGS) 2026/2. \
+Trata-se do trabalho final de Algorítmos e Programação (UFRGS) 2026/2.
 
 O jogo foi desenvolvido em dupla por: \
 Bryan Fernandes (Turma D) - Cartão UFRGS: 618832 \
@@ -35,7 +35,7 @@ Ambos: jogo.h e main.c \
 Bryan: mapa.c e jogo.c \
 João Guilherme: jogador.c e eventos.c
 
-Posteriormente, durante o trabalho, a divisão não foi tão respeitada, pois foi do entendendimento do grupo que ambos deveriam fazer algumas modificações e adições em todos os arquivos.\
+Posteriormente, durante o trabalho, a divisão não foi tão respeitada, pois foi do entendendimento do grupo que ambos deveriam fazer algumas modificações e adições em todos os arquivos.
 
 Bryan fez as funções de leitura de arquivos, as funções do mapa, a exibição de mensagens e os estados do jogo.\
 João fez as funções de interação com eventos, a funções do jogador a inclusão das texturas e a adição da música e dos efeitos sonoros.  
