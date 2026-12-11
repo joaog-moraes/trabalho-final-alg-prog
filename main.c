@@ -41,6 +41,7 @@ int main()
     }
 
     InitWindow(screenWidht, screenHeight, "Expedicao na ilha dos patos");
+    
     InitAudioDevice();
     
     SetTargetFPS(60);

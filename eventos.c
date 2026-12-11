@@ -20,10 +20,8 @@ void coletarArmadilha(Jogador *jogador, Jogo *jogo)
     PlaySound(jogo->som_armadilha);
 }
 
-void coletarEvento(Jogador *jogador, Jogo *jogo)
-{
-    Vector2 posicao_inicial = {TILE * 2, TILE * 2};
-    jogador->posicao = posicao_inicial;
+void coletarEvento(Jogador *jogador, Jogo *jogo){
+    jogador->posicao = (Vector2){TILE, TILE};
     PlaySound(jogo->som_evento);
 }
 
@@ -38,11 +36,10 @@ void usarColetavel(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS])
     retorno_tile = consulta_tile(mapa, linha_destino, coluna_destino);
     switch (retorno_tile)
     {
-    case 'R':
+    case 'R': 
         mensagemDobraEnergia();
         coletarEnergia(jogador, jogo);
         mapa[linha_destino][coluna_destino] = '.';
-
         break;
     case 'C':
         coletarCristais(jogador, jogo);

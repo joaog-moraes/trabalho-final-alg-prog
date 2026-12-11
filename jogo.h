@@ -81,13 +81,13 @@ void determinarPosicao(Jogador *jogador, char mapa[][COLUNAS]);
 
 // eventos
 
-void coletarEnergia(Jogador *jogador, Jogo *jogo); // *
+void coletarEnergia(Jogador *jogador, Jogo *jogo); 
 void usarColetavel(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]);
-void coletarCristais(Jogador *jogador, Jogo *jogo);                     //*
-void coletarArmadilha(Jogador *jogador, Jogo *jogo);                    // *
-void coletarEvento(Jogador *jogador, Jogo *jogo);                       // *
-int verificarFim(Jogador *jogador, char mapa[][COLUNAS]);               // *
-bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]);             // *
+void coletarCristais(Jogador *jogador, Jogo *jogo);                    
+void coletarArmadilha(Jogador *jogador, Jogo *jogo);                   
+void coletarEvento(Jogador *jogador, Jogo *jogo);                       
+int verificarFim(Jogador *jogador, char mapa[][COLUNAS]);               
+bool encontraSaida(Jogador *jogador, char mapa[][COLUNAS]);             
 void reiniciarJogo(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]); 
 void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]);
 void mensagemDobraEnergia(void);
@@ -106,4 +106,5 @@ void tocarMusica(Jogo *jogo, int *estado);
 void tocarEfeitos(Jogo *jogo, int *estado, int *n);
 void carregarAudio(Jogo *jogo);
 void descarregarAudio(Jogo *jogo);
+
 #endif

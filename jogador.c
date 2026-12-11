@@ -55,6 +55,9 @@ void atualizarPosicao(Jogador *jogador, Jogo *jogo, char mapa[][COLUNAS]) // ver
     case '#':
         definirAviso(0.5f); // bateu no obstaculo: mostra o aviso por 0,5 segundo
         break;
+    case 'E':
+        jogador->posicao = (Vector2){TILE, TILE};
+        break;
     default:
         jogador->posicao = destino;
         if (testarMovimento())
