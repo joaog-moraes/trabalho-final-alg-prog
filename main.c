@@ -14,11 +14,14 @@ int main()
     Jogador jogador; // Definição de jogador
     Textura textura; // Definição textura
     Jogo jogo;       // Definicao do jogo
+    
     int estado = ROLANDO;
     int tocar = TOCA;
+    
     jogo.turno = 0;
     jogador.angulo = 180;
-
+    jogador.cristais = 0;
+    
     printf("Mapa modelo: \n");
 
     char mapa[LINHAS][COLUNAS];
@@ -39,6 +42,7 @@ int main()
 
     InitWindow(screenWidht, screenHeight, "Expedicao na ilha dos patos");
     InitAudioDevice();
+    
     SetTargetFPS(60);
 
     carregarTexturas(&textura);

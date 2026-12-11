@@ -16,7 +16,7 @@ void coletarCristais(Jogador *jogador, Jogo *jogo)
 
 void coletarArmadilha(Jogador *jogador, Jogo *jogo)
 {
-    jogador->energia /=2;
+    jogador->energia /= 2;
     PlaySound(jogo->som_armadilha);
 }
 
@@ -138,7 +138,7 @@ void DesenhaMensagemReduzEnergia(void) {
             // escurece o jogo atrás do painel
     //DrawRectangle(posX, posY, width, height, color)
     DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));
- 
+    
     // painel claro com cantos arredondados
     Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.50f};
     DrawRectangleRounded(painel, 0.08f, 12, RAYWHITE);
@@ -195,7 +195,7 @@ void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]) {
      // escurece o jogo atrás do painel
     //DrawRectangle(posX, posY, width, height, color)
     DrawRectangle(0, 0, largura, altura, Fade(BLACK, 0.6f));
- 
+    // Rectange retangulo = {posX, posY, largura, altura}
     // painel claro com cantos arredondados
     Rectangle painel = {largura * 0.15f, altura * 0.15f, largura * 0.70f, altura * 0.50f};
     DrawRectangleRounded(painel, 0.08f, 12, RAYWHITE);
@@ -205,7 +205,7 @@ void saidaSemCristais(Jogador *jogador, char mapa[][COLUNAS]) {
     // DrawText(texto, posX, posY, tamanhoFonte, cor)
     DrawText(titulo, largura / 2 - MeasureText(titulo, 60) / 2, (int)painel.y + 40, 60, corTema);
     DrawRectangle((int)painel.x + 60, (int)painel.y + 120, (int)painel.width - 120, 4, corTema);
- 
+    
     // motivo e resumo
     DrawText(motivo, largura / 2 - MeasureText(motivo, 24) / 2, (int)painel.y + 150, 24, DARKGRAY);
     }
